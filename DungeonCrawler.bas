@@ -5,20 +5,31 @@
 'Date: 12-06-2026
 '=================
 
-SCREEN 12
-COLOR 12, 5
+SCREEN 1
+COLOR 2, 0
 DIM Player AS STRING
-DIM Health AS INTEGER
+DIM PlayerHealth AS INTEGER
 DIM Score AS INTEGER
 DIM Encounter AS INTEGER
+DIM Pause AS STRING
+DIM PlayerDamage AS INTEGER
+DIM EnemyDamage AS INTEGER
+DIM battleChoice AS INTEGER
+DIM Choice AS INTEGER
 
-PRINT "=================================================="
+
+'locates position on screen
+'LOCATE 3, 25
+PRINT "================================================"
 PRINT "WELCOME TO THE LAND OF MIDDLE EARTH"
-PRINT "=================================================="
+PRINT "================================================"
+'LINE (100, 100)-(300, 200), 12, BF
+'adding color to my game
+'LINE (100, 100)-(600, 440), 12, B
 PRINT
-INPUT "Enter player name alias ", Player
+INPUT "Enter hero alias ", Player
 PRINT
-PRINT "Welcome, ", Player, "it is time for your adventure into the old Dungeons deep in the Misty Mountains..."
+PRINT "Welcome, ", Player, "it is time for your adventure into the old Dungeons deep into the Misty Mountains..."
 PRINT "As you apporach the enterance of the ancient dungeons... "
 PRINT "You enter..."
 PRINT
@@ -26,25 +37,10 @@ PRINT
 Health = 100
 Coin = 10
 
+
 DO
 
-    PRINT "+----+----+----+----+"
-    PRINT "|####|####|####|####|"
-    PRINT "+--+----+----+----+--+"
-    PRINT "|##|####|####|####|##|"
-    PRINT "+--+----+----+----+--+"
-    PRINT "|####|####|####|####|"
-    PRINT "+----+----+----+----+"
-    PRINT "+----+----+----+----+"
-    PRINT "|####|####|####|####|"
-    PRINT "+--+----+----+----+--+"
-    PRINT "|##|####|####|####|##|"
-    PRINT "+--+----+----+----+--+"
-    PRINT "|####|####|####|####|"
-    PRINT "+----+----+----+----+"
-
-    PRINT "Select your options: ", Player
-    PRINT
+    PRINT "============"
     PRINT "(1) Explore"
     PRINT "(2) Check Stats"
     PRINT "(3) Rest"
@@ -52,24 +48,23 @@ DO
     PRINT
     INPUT "Select an option: ", Choice
     IF Choice = 1 THEN
-        Encounter = INT(RND * 6) + 1
+        Encounter = INT(RND * 9) + 1
         SELECT CASE Encounter
 
             CASE 1
-                PRINT
-                PRINT "A goblin attacks!"
-                PRINT "You lose 10 health!"
-                Health = Health - 10
+
+                ' PRINT "A goblin attacks!"
+                ' PRINT "You lose 10 health!"
+                ' Health = Health - 10
 
             CASE 2
                 PRINT
                 PRINT Player, " walks down dark narrow hallway..."
                 PRINT "you have found a chest with 5 gold coins"
                 Coin = Coin + 5
-                PRINT
                 PRINT "A Skeleton attacks!"
                 PRINT "You lose 5 health points!"
-                Health = Health - 5
+                PlayerHealth = PlayerHealth - 5
 
             CASE 3
                 PRINT
@@ -81,24 +76,40 @@ DO
                 PRINT "*spooky cave noises*"
             CASE 5
                 PRINT
-                PRINT "you found a chest with 10 gold coins"
+                PRINT "found a chest with 10 gold coins"
                 Coin = Coin + 10
 
             CASE 6
-                PRINT "you found an trapped chest..."
-                Health = Health - 5
+                PRINT "found a trapped chest..."
+                PlayerHealth = PlayerHealth - 5
+            CASE 7
+                PRINT "found a... purple potion"
+                PlayerHealth = PlayerHealth + 5
+            CASE 8
+                PRINT "found a... blue potion"
+                PlayerHealth = PlayerHealth + 10
+            CASE 9
+                PRINT "found a... apple"
+                PlayerHealth = PlayerHealth + 2
+            CASE 10
+                PRINT "found a chest... its empty"
+                Coin = Coin + 0
+
 
         END SELECT
 
     ELSEIF Choice = 2 THEN
-        PRINT
+        CLS
+        PRINT "==============="
         PRINT "STATUS"
-        PRINT "Player name "; Player
-        PRINT "Health: "; Health
+        PRINT "Player name: "; Player
+        PRINT "Health: "; PlayerHealth
         PRINT "Gold Coins: "; Coin
+        PRINT "==============="
+
 
     ELSEIF Choice = 3 THEN
-        Health = Heatlth + 10
+        PlayerHealth = PlayerHealth + 10
         PRINT "You are resting up..."
         '  PRINT Health
 
@@ -112,8 +123,11 @@ DO
 
         IF Choice <> 0 AND Health > 0 THEN
             PRINT
-            PRINT "Press Enter to continue."
-            INPUT "Select Enter", Pause$
+            PRINT "Press Enter to continue..."
+            INPUT " ", Pause$
+        END IF
+        IF Health <= 0 THEN
+            PRINT Player; " has fallen"
         END IF
 
 
