@@ -5,37 +5,54 @@
 'Date: 12-06-2026
 '=================
 
-SCREEN 1
-COLOR 2, 0
+SCREEN 13
+COLOR 12, 1
 DIM Player AS STRING
 DIM PlayerHealth AS INTEGER
-DIM Score AS INTEGER
+DIM Coin AS INTEGER
+
+
 DIM Encounter AS INTEGER
 DIM Pause AS STRING
 DIM PlayerDamage AS INTEGER
 DIM EnemyDamage AS INTEGER
-DIM battleChoice AS INTEGER
+DIM BattleChoice AS INTEGER
 DIM Choice AS INTEGER
 
+DIM MonsterHealth AS INTEGER
 
-'locates position on screen
-'LOCATE 3, 25
+
+'locates position on screen rows and columns of brick pattern for title screen
+
 PRINT "================================================"
 PRINT "WELCOME TO THE LAND OF MIDDLE EARTH"
 PRINT "================================================"
-'LINE (100, 100)-(300, 200), 12, BF
-'adding color to my game
+'LINE (20, 100)-(300, 200), 12, BF
+'add color
 'LINE (100, 100)-(600, 440), 12, B
 PRINT
 INPUT "Enter hero alias ", Player
 PRINT
-PRINT "Welcome, ", Player, "it is time for your adventure into the old Dungeons deep into the Misty Mountains..."
+CLS
+PRINT "Welcome... ", Player, "it is time for your adventure into the old Dungeons deep into the Misty Mountains..."
 PRINT "As you apporach the enterance of the ancient dungeons... "
 PRINT "You enter..."
 PRINT
-
-Health = 100
+'initialize player HP
+PlayerHealth = 100
 Coin = 10
+MonsterHealth = 50
+
+'DO WHILE PlayerHealth > 0 AND MonsterHealth > 0
+'INPUT "Do you wish to attack?", BattleChoice
+
+'IF BattleChoice = 1 THEN
+'EnemyDamage = INT(RND * 10) + 5
+'MonsterHealth = MonsterHealth - EnemyDamage
+'PRINT MonsterHealth; "MONSTERHEALTH"
+'PRINT Player; "dealt"; EnemyDamage
+'END IF
+'LOOP
 
 
 DO
@@ -44,28 +61,52 @@ DO
     PRINT "(1) Explore"
     PRINT "(2) Check Stats"
     PRINT "(3) Rest"
+    PRINT "(4) search area"
+    PRINT "(5) attack "
     PRINT "(0) Quit"
-    PRINT
+    IF PlayerHealth > 100 THEN
+        PlayerHealth = 100
+    END IF
+
     INPUT "Select an option: ", Choice
+
     IF Choice = 1 THEN
+        PlayerHealth = PlayerHealth - 5
         Encounter = INT(RND * 9) + 1
+
         SELECT CASE Encounter
 
             CASE 1
+                PRINT "A goblin attacks!"
+                DO WHILE PlayerHealth > 0 AND MonsterHealth > 0
+                    INPUT "Do you wish to attack?", BattleChoice
 
-                ' PRINT "A goblin attacks!"
-                ' PRINT "You lose 10 health!"
-                ' Health = Health - 10
+                    IF BattleChoice = 1 THEN
+                        EnemyDamage = INT(RND * 10) + 5
+                        MonsterHealth = MonsterHealth - EnemyDamage
+                        PRINT MonsterHealth; "MONSTERHEALTH"
+                        PRINT Player; "dealt"; EnemyDamage
+                    END IF
+                LOOP
 
             CASE 2
                 PRINT
-                PRINT Player, " walks down dark narrow hallway..."
-                PRINT "you have found a chest with 5 gold coins"
-                Coin = Coin + 5
                 PRINT "A Skeleton attacks!"
                 PRINT "You lose 5 health points!"
                 PlayerHealth = PlayerHealth - 5
+                PRINT Player, " walks down dark narrow hallway..."
+                DO WHILE PlayerHealth > 0 AND MonsterHealth > 0
+                    INPUT "Do you wish to attack?", BattleChoice
 
+                    IF BattleChoice = 1 THEN
+                        EnemyDamage = INT(RND * 10) + 5
+                        MonsterHealth = MonsterHealth - EnemyDamage
+                        PRINT MonsterHealth; "MONSTERHEALTH"
+                        PRINT Player; "dealt"; EnemyDamage
+                        Coin = Coin + 5
+                        PRINT "you have found a chest with 5 gold coins"
+                    END IF
+                LOOP
             CASE 3
                 PRINT
                 PRINT "The dungeon is quiet..."
@@ -90,7 +131,7 @@ DO
                 PlayerHealth = PlayerHealth + 10
             CASE 9
                 PRINT "found a... apple"
-                PlayerHealth = PlayerHealth + 2
+                PlayerHealth = PlayerHealth + 10
             CASE 10
                 PRINT "found a chest... its empty"
                 Coin = Coin + 0
@@ -112,6 +153,22 @@ DO
         PlayerHealth = PlayerHealth + 10
         PRINT "You are resting up..."
         '  PRINT Health
+    ELSEIF Choice = 4 THEN
+        PRINT "searhing area..."
+        RANDOMIZE TIMER
+        Coin = INT(RND * 5) + 1
+    ELSEIF Choice = 5 THEN
+        DO WHILE PlayerHealth > 0 AND MonsterHealth > 0
+            INPUT "Do you wish to attack?", BattleChoice
+
+            IF BattleChoice = 1 THEN
+                EnemyDamage = INT(RND * 10) + 5
+                MonsterHealth = MonsterHealth - EnemyDamage
+                PRINT MonsterHealth; "MONSTERHEALTH"
+                PRINT Player; "dealt"; EnemyDamage
+            END IF
+        LOOP
+
 
     ELSEIF Choice = 0 THEN
         PRINT
@@ -121,13 +178,13 @@ DO
         PRINT "Invalid option! Select again..."
         PRINT
 
-        IF Choice <> 0 AND Health > 0 THEN
+        IF Choice <> 0 AND PlayerHealth > 0 THEN
             PRINT
             PRINT "Press Enter to continue..."
             INPUT " ", Pause$
         END IF
-        IF Health <= 0 THEN
-            PRINT Player; " has fallen"
+        IF PlayerHealth <= 0 THEN
+            PRINT Player; " has fallen..."
         END IF
 
 
@@ -135,7 +192,7 @@ DO
     END IF
 
     'this will be two conitions to end the game loop
-LOOP UNTIL Choice = 0 OR Health <= 0
+LOOP UNTIL Choice = 0 OR PlayerHealth <= 0
 PRINT
 PRINT
 PRINT "GAME OVER"
