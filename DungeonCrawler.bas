@@ -5,12 +5,11 @@
 'Date: 12-06-2026
 '=================
 
-SCREEN 13
+SCREEN 9
 COLOR 12, 1
 DIM Player AS STRING
 DIM PlayerHealth AS INTEGER
 DIM Coin AS INTEGER
-
 
 DIM Encounter AS INTEGER
 DIM Pause AS STRING
@@ -60,10 +59,12 @@ DO
     PRINT "============"
     PRINT "(1) Explore"
     PRINT "(2) Check Stats"
-    PRINT "(3) Rest"
-    PRINT "(4) search area"
-    PRINT "(5) attack "
+    PRINT "(3) Heal"
+    PRINT "(4) Search area"
+    PRINT "(5) Attack"
+    ' PRINT "(5) attack "
     PRINT "(0) Quit"
+
     IF PlayerHealth > 100 THEN
         PlayerHealth = 100
     END IF
@@ -72,12 +73,16 @@ DO
 
     IF Choice = 1 THEN
         PlayerHealth = PlayerHealth - 5
-        Encounter = INT(RND * 9) + 1
+        Encounter = INT(RND * 10) + 1
 
         SELECT CASE Encounter
 
             CASE 1
-                PRINT "A goblin attacks!"
+                MonsterHealth = 50
+
+                PRINT "A goblin attacks!!!!!"
+                PlayerHealth = PlayerHealth - 5
+
                 DO WHILE PlayerHealth > 0 AND MonsterHealth > 0
                     INPUT "Do you wish to attack?", BattleChoice
 
@@ -88,13 +93,16 @@ DO
                         PRINT Player; "dealt"; EnemyDamage
                     END IF
                 LOOP
+                Coin = Coin + 5
+                PRINT "you found 5 gold coins..."
+
 
             CASE 2
+                MonsterHealth = 50
                 PRINT
                 PRINT "A Skeleton attacks!"
                 PRINT "You lose 5 health points!"
                 PlayerHealth = PlayerHealth - 5
-                PRINT Player, " walks down dark narrow hallway..."
                 DO WHILE PlayerHealth > 0 AND MonsterHealth > 0
                     INPUT "Do you wish to attack?", BattleChoice
 
@@ -103,12 +111,14 @@ DO
                         MonsterHealth = MonsterHealth - EnemyDamage
                         PRINT MonsterHealth; "MONSTERHEALTH"
                         PRINT Player; "dealt"; EnemyDamage
-                        Coin = Coin + 5
-                        PRINT "you have found a chest with 5 gold coins"
                     END IF
                 LOOP
+                Coin = Coin + 5
+                PRINT "you have found a chest with 5 gold coins..."
+
             CASE 3
                 PRINT
+                PRINT Player, " walks down dark narrow hallway..."
                 PRINT "The dungeon is quiet..."
                 PRINT "Nothing happens."
             CASE 4
@@ -121,20 +131,41 @@ DO
                 Coin = Coin + 10
 
             CASE 6
+                PRINT
                 PRINT "found a trapped chest..."
                 PlayerHealth = PlayerHealth - 5
             CASE 7
-                PRINT "found a... purple potion"
+                PRINT
+                PRINT "found a... blue potion"
                 PlayerHealth = PlayerHealth + 5
             CASE 8
-                PRINT "found a... blue potion"
+                PRINT
+                PRINT "found a... green potion"
                 PlayerHealth = PlayerHealth + 10
             CASE 9
+                PRINT
                 PRINT "found a... apple"
                 PlayerHealth = PlayerHealth + 10
             CASE 10
+                PRINT
                 PRINT "found a chest... its empty"
-                Coin = Coin + 0
+            CASE 11
+                PRINT
+                PRINT "zomboid attacks"
+                PlayerHealth = PlayerHealth - 10
+                PRINT "add more shit"
+            CASE 12
+                PRINT
+                PRINT "add more shit 12"
+            CASE 13
+                PRINT
+                PRINT "stumpled onto a Key"
+                'Add items
+                'inventory system up to 4 items
+                'add iron sword
+                'add bronze sword
+                'add obsidian sword
+
 
 
         END SELECT
@@ -151,13 +182,26 @@ DO
 
     ELSEIF Choice = 3 THEN
         PlayerHealth = PlayerHealth + 10
-        PRINT "You are resting up..."
-        '  PRINT Health
+        PRINT "Healing spell + 10 HP..."
+        'PRINT Health
+
+        'DATE MODIFIED: 12-12-2026
+        'will cost 10 coins to heal player
+        'healing will be limited
+        'IF coin = 10 THEN
+
+        'Coin = Coin - 10
+        'PlayerHealth = PlayerHealth + 10
+        'ELSEIF Coin <> 10 THEN
+        'PRINT "Not Enough Coins..."
+        'END IF
+
     ELSEIF Choice = 4 THEN
         PRINT "searhing area..."
         RANDOMIZE TIMER
         Coin = INT(RND * 5) + 1
     ELSEIF Choice = 5 THEN
+        PRINT "Goblin Attacks"
         DO WHILE PlayerHealth > 0 AND MonsterHealth > 0
             INPUT "Do you wish to attack?", BattleChoice
 
@@ -171,6 +215,7 @@ DO
 
 
     ELSEIF Choice = 0 THEN
+
         PRINT
         PRINT "Leaving cave..."
     ELSE
