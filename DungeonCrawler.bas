@@ -10,6 +10,8 @@ COLOR 12, 1
 DIM Player AS STRING
 DIM PlayerHealth AS INTEGER
 DIM Coin AS INTEGER
+DIM Beer AS INTEGER
+
 
 DIM Encounter AS INTEGER
 DIM Pause AS STRING
@@ -33,7 +35,8 @@ PRINT
 INPUT "Enter hero alias ", Player
 PRINT
 CLS
-PRINT "Welcome... ", Player, "it is time for your adventure into the old Dungeons deep into the Misty Mountains..."
+PRINT "Welcome... ", Player, "it is time for your adventure into the old Dungeons deep into.."
+PRINT " the Misty Mountains..."
 PRINT "As you apporach the enterance of the ancient dungeons... "
 PRINT "You enter..."
 PRINT
@@ -41,7 +44,7 @@ PRINT
 PlayerHealth = 100
 Coin = 10
 MonsterHealth = 50
-
+Beer = 1
 'DO WHILE PlayerHealth > 0 AND MonsterHealth > 0
 'INPUT "Do you wish to attack?", BattleChoice
 
@@ -73,7 +76,7 @@ DO
 
     IF Choice = 1 THEN
         PlayerHealth = PlayerHealth - 5
-        Encounter = INT(RND * 10) + 1
+        Encounter = INT(RND * 13) + 1
 
         SELECT CASE Encounter
 
@@ -136,12 +139,13 @@ DO
                 PlayerHealth = PlayerHealth - 5
             CASE 7
                 PRINT
-                PRINT "found a... blue potion"
-                PlayerHealth = PlayerHealth + 5
+                PRINT "found a... Beer"
+                Beer = Beer + 1
+
             CASE 8
                 PRINT
-                PRINT "found a... green potion"
-                PlayerHealth = PlayerHealth + 10
+                PRINT "found a... Beer"
+                Beer = Beer + 1
             CASE 9
                 PRINT
                 PRINT "found a... apple"
@@ -176,30 +180,48 @@ DO
         PRINT "STATUS"
         PRINT "Player name: "; Player
         PRINT "Health: "; PlayerHealth
+        PRINT "Beers left: "; Beer
         PRINT "Gold Coins: "; Coin
         PRINT "==============="
 
 
     ELSEIF Choice = 3 THEN
-        PlayerHealth = PlayerHealth + 10
-        PRINT "Healing spell + 10 HP..."
+        'DATE MODIFIED: 12-16-2026
+        'Validate how many beers carried by player.
+        'changed coins to beers as healing item makes more sense...
+        '
+        'DATE MODIFIED: 12-12-2026
+        ' PlayerHealth = PlayerHealth + 10
+        'PRINT "Healing spell + 10 HP..."
         'PRINT Health
 
-        'DATE MODIFIED: 12-12-2026
-        'will cost 10 coins to heal player
-        'healing will be limited
-        'IF coin = 10 THEN
 
-        'Coin = Coin - 10
-        'PlayerHealth = PlayerHealth + 10
-        'ELSEIF Coin <> 10 THEN
-        'PRINT "Not Enough Coins..."
-        'END IF
+
+        'will cost 1 beer to heal player
+        'healing will be limited
+        'check how many beers are in inventory
+        IF Beer = 1 THEN
+            Beer = Beer - 1
+            PlayerHealth = PlayerHealth + 10
+        ELSEIF Beer = 1 THEN
+            ' PlayerHealth = PlayerHealth + 10
+            PRINT "Healing "; Player
+
+            'beer heals the player
+            'beer is 10 health points
+            Beer = Beer - 1
+            '  IF Beer = 0 THEN
+            '   PRINT "not enough beer to heal..."
+            ' END IF
+        ELSE
+            Beer = 0
+            PRINT "Not enough beer to heal..."
+        END IF
 
     ELSEIF Choice = 4 THEN
         PRINT "searhing area..."
         RANDOMIZE TIMER
-        Coin = INT(RND * 5) + 1
+        Coin = INT(RND * 4) + 1
     ELSEIF Choice = 5 THEN
         PRINT "Goblin Attacks"
         DO WHILE PlayerHealth > 0 AND MonsterHealth > 0
@@ -209,6 +231,7 @@ DO
                 EnemyDamage = INT(RND * 10) + 5
                 MonsterHealth = MonsterHealth - EnemyDamage
                 PRINT MonsterHealth; "MONSTERHEALTH"
+
                 PRINT Player; "dealt"; EnemyDamage
             END IF
         LOOP
